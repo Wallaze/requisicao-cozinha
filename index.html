@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Requisição da Cozinha — Let's Pastrami</title>
+
+  <!-- CSS Principal e Estilos para Impressão/PDF -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/print.css" media="print">
+</head>
+<body>
+
+  <!-- Modal de Autenticação por PIN -->
+  <div id="login-modal" class="modal-overlay">
+    <div class="modal-card">
+      <h2 class="brand-title">LET'S PASTRAMI</h2>
+      <p class="modal-subtitle" data-i18n="login_title">Identificação de Acesso</p>
+
+      <form id="login-form">
+        <div class="form-group">
+          <label for="user-pin" data-i18n="pin_label">Digite seu PIN:</label>
+          <input type="password" id="user-pin" maxlength="6" pattern="[0-9]*" inputmode="numeric" placeholder="****" required autocomplete="off">
+        </div>
+
+        <div class="form-group">
+          <label for="language-select" data-i18n="language_label">Idioma / Language:</label>
+          <select id="language-select">
+            <option value="pt" selected>Português (PT)</option>
+            <option value="en">English (EN)</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn btn-primary btn-block" data-i18n="btn_enter">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Cabeçalho Principal da Aplicação -->
+  <header class="main-header no-print">
+    <div class="header-container">
+      <div class="brand-logo">
+        <h1>LET'S PASTRAMI</h1>
+        <span class="sub-brand">COZINHA CENTRAL</span>
+      </div>
+      <div class="header-info-group">
+        <label><strong>Responsável / Operador:</strong></label>
+        <input type="text" id="input-operator-name" class="input-operator" placeholder="Digite seu nome (ex: João Silva)">
+      </div>
+
+      <nav class="main-nav">
+        <a href="index.html" class="nav-link active" data-i18n="nav_request">Requisição</a>
+        <a href="itens.html" class="nav-link" data-i18n="nav_inventory">Gerenciar Estoque</a>
+        <a href="ajuda.html" class="nav-link" data-i18n="nav_support">Ajuda & Suporte</a>
+      </nav>
+
+      <div class="header-user-info">
+        <span id="header-store-name" class="badge badge-store">--</span>
+        <button id="btn-logout" class="btn-link" data-i18n="btn_logout">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Conteúdo Principal -->
+  <main class="container">
+
+    <!-- Painel de Status e Ação de Reset no Topo (Oculto na Impressão) -->
+    <section class="status-top-bar no-print" style="display: flex; justify-content: space-between; align-items: center; background: #ffffff; padding: 12px 20px; border-radius: 8px; margin-bottom: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.06);">
+      <div class="status-indicator-group" style="display: flex; align-items: center; gap: 10px;">
+        <span style="font-weight: bold; font-size: 0.85em; color: #555;">STATUS:</span>
+        <span id="display-status" class="status-badge status-pending" data-i18n="status_pending">Pendente</span>
+      </div>
+
+      <!-- Botão invisível por padrão (classe hidden) e ativado somente após o envio/impressão -->
+      <button id="btn-reset-form" class="btn btn-danger hidden">
+        <span class="icon">🔄</span> <span>Gerar nova lista</span>
+      </button>
+    </section>
+
+    <div id="pdf-content" class="pdf-wrapper">
+      <!-- Cabeçalho do Relatório Impresso -->
+      <header class="doc-header">
+        <div class="doc-title-block">
+          <h2 class="doc-title" data-i18n="doc_header_title">CONTROLE DE ESTOQUE & REQUISIÇÃO</h2>
+          <p class="doc-subtitle" data-i18n="doc_header_subtitle">Cozinha Central — Ficha de Pedido Diário</p>
+        </div>
+
+        <div class="doc-meta-grid">
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="meta_date">DATA / HORA:</span>
+            <span id="display-datetime" class="meta-value">--/--/---- --:--</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label" data-i18n="meta_responsible">RESPONSÁVEL / TURNO:</span>
+            <span id="display-responsible" class="meta-value">--</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- Formulário e Tabelas da Ficha de Pedido -->
+      <form id="requisicao-form" onsubmit="return false;">
+        <div id="categorias-container">
+          <!-- As seções serão injetadas dinamicamente via JS -->
+        </div>
+
+        <!-- Seção de Observações -->
+        <section class="section-block obs-block">
+          <h3 class="section-title" data-i18n="section_obs">OBSERVAÇÕES / SOLICITAÇÕES ESPECIAIS</h3>
+          <textarea id="observacoes-input" class="obs-textarea" rows="3" placeholder="Digite observações sobre o pedido..."></textarea>
+          <div id="observacoes-print" class="obs-print-view hidden"></div>
+        </section>
+
+        <!-- Rodapé do Documento Impresso -->
+        <footer class="doc-footer print-only">
+          <span>Relatório Interno de Estoque</span>
+          <span class="page-number">Página 1 de 1</span>
+        </footer>
+      </form>
+    </div>
+
+    <!-- Barra de Ações Operacionais na Parte Inferior (Não aparece no PDF/Impressão) -->
+    <section class="actions-bar no-print" style="margin-top: 20px;">
+      <button id="btn-print" class="btn btn-primary">
+        <span class="icon">🖨️</span> <span data-i18n="btn_print">Imprimir / Salvar PDF</span>
+      </button>
+
+      <button id="btn-share-whatsapp" class="btn btn-whatsapp">
+        <span class="icon">📲</span> <span data-i18n="btn_share">Compartilhar WhatsApp</span>
+      </button>
+    </section>
+
+    <!-- Histórico dos Últimos Pedidos -->
+    <section class="history-section no-print" style="margin-top: 30px;">
+      <h3 class="history-title" data-i18n="history_title">HISTÓRICO DE REQUISIÇÕES (ÚLTIMOS 5 PEDIDOS)</h3>
+      <div id="historico-list" class="history-cards-container">
+        <p class="empty-msg" data-i18n="history_empty">Nenhuma requisição registrada até o momento.</p>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Scripts JavaScript da Aplicação -->
+  <script src="js/seed.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/requisicao.js"></script>
+  <script src="js/pdf.js"></script>
+</body>
+</html>

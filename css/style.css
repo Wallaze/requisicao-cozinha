@@ -1,0 +1,513 @@
+/* ==========================================================================
+   DESIGN SYSTEM & ESTILOS GERAIS — LET'S PASTRAMI
+   ========================================================================== */
+
+/* 1. Variáveis e Tokens de Design */
+:root {
+  --color-primary: #1A1A1A;        /* Preto carvão / Smoked Dark */
+  --color-accent: #C82323;         /* Vermelho Pastrami / Deli Red */
+  --color-bg: #F9F6F0;             /* Creme claro / Vintage Off-White */
+  --color-card-bg: #FFFFFF;        /* Branco limpo para cartões */
+  --color-text: #2B2B2B;           /* Texto escuro de alto contraste */
+  --color-muted: #6B7280;          /* Cinza neutro para detalhes secundários */
+  --color-border: #E5E0D8;         /* Bordas suaves estilo deli */
+  --color-success: #16A34A;        /* Verde status aprovado/gerado */
+  --color-warning: #D97706;        /* Amarelo/Laranja pendente */
+
+  --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --font-family-condensed: "Impact", "Arial Black", "Helvetica Neue", sans-serif;
+
+  --border-radius: 6px;
+  --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  --box-shadow-hover: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+/* 2. Reset & Estilos de Base */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-family-base);
+  background-color: var(--color-bg);
+  color: var(--color-text);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 15px 40px 15px;
+}
+
+/* 3. Modais (Autenticação por PIN) */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.75);
+  backdrop-filter: blur(4px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+
+.modal-overlay.hidden {
+  display: none !important;
+}
+
+.modal-card {
+  background: var(--color-card-bg);
+  border: 2px solid var(--color-primary);
+  border-radius: var(--border-radius);
+  padding: 30px;
+  width: 100%;
+  max-width: 380px;
+  text-align: center;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.brand-title {
+  font-family: var(--font-family-condensed);
+  font-size: 2.2rem;
+  letter-spacing: 2px;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.modal-subtitle {
+  font-size: 0.9rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 25px;
+}
+
+/* 4. Cabeçalho Principal & Navegação */
+.main-header {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 15px 0;
+  border-bottom: 4px solid var(--color-accent);
+}
+
+.header-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.brand-logo h1 {
+  font-family: var(--font-family-condensed);
+  font-size: 1.8rem;
+  letter-spacing: 1.5px;
+  line-height: 1;
+}
+
+.sub-brand {
+  font-size: 0.65rem;
+  letter-spacing: 2px;
+  color: var(--color-accent);
+  display: block;
+  font-weight: bold;
+}
+
+.main-nav {
+  display: flex;
+  gap: 15px;
+}
+
+.nav-link {
+  color: #E5E5E5;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  padding: 6px 12px;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.nav-link:hover,
+.nav-link.active {
+  background-color: var(--color-accent);
+  color: #FFFFFF;
+}
+
+.header-user-info {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.badge-store {
+  background-color: #333333;
+  color: #FFFFFF;
+  padding: 4px 8px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  border-radius: 4px;
+  border: 1px solid #444444;
+}
+
+.btn-link {
+  background: none;
+  border: none;
+  color: #BBB;
+  font-size: 0.8rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.btn-link:hover {
+  color: #FFF;
+}
+
+/* 5. Documento / Ficha de Pedido */
+.pdf-wrapper {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 25px;
+  box-shadow: var(--box-shadow);
+  margin-top: 20px;
+}
+
+.doc-header {
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 15px;
+  margin-bottom: 20px;
+}
+
+.doc-title {
+  font-family: var(--font-family-condensed);
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  color: var(--color-primary);
+}
+
+.doc-subtitle {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.doc-meta-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+  background-color: var(--color-bg);
+  padding: 12px;
+  border-radius: var(--border-radius);
+}
+
+.meta-item {
+  font-size: 0.8rem;
+}
+
+.meta-label {
+  font-weight: bold;
+  color: var(--color-muted);
+  display: block;
+}
+
+.meta-value {
+  font-weight: 700;
+  color: var(--color-primary);
+}
+
+.status-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: bold;
+  text-transform: uppercase;
+}
+
+.status-pending {
+  background-color: #FEF3C7;
+  color: var(--color-warning);
+}
+
+.status-generated {
+  background-color: #DCFCE7;
+  color: var(--color-success);
+}
+
+/* 6. Tabelas de Itens e Categorias */
+.section-block {
+  margin-bottom: 25px;
+}
+
+.category-title {
+  font-family: var(--font-family-condensed);
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  padding: 6px 12px;
+  margin-bottom: 0;
+  text-transform: uppercase;
+}
+
+.req-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+.req-table th,
+.req-table td {
+  border: 1px solid var(--color-border);
+  padding: 8px 10px;
+  text-align: left;
+  font-size: 0.85rem;
+}
+
+.req-table th {
+  background-color: #F3F0E8;
+  font-weight: bold;
+  color: var(--color-primary);
+  text-transform: uppercase;
+  font-size: 0.75rem;
+}
+
+.col-item { width: 45%; }
+.col-stock { width: 25%; }
+.col-req { width: 25%; }
+.col-action { width: 5%; text-align: center; }
+
+/* Inputs e Seletores */
+input[type="text"],
+input[type="password"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  background-color: #FAFAFA;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: none;
+  border-color: var(--color-primary);
+  background-color: #FFFFFF;
+}
+
+.input-req-highlight {
+  font-weight: bold;
+  font-size: 0.95rem;
+  color: var(--color-accent);
+}
+
+/* 7. Formulários e Botões Operacionais */
+.form-group {
+  margin-bottom: 15px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.8rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  text-transform: uppercase;
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 10px 18px;
+  font-size: 0.85rem;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  border: none;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-block { width: 100%; }
+
+.btn-primary {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+}
+.btn-primary:hover { background-color: #333333; }
+
+.btn-secondary {
+  background-color: #4B5563;
+  color: #FFFFFF;
+}
+.btn-secondary:hover { background-color: #374151; }
+
+.btn-whatsapp {
+  background-color: #25D366;
+  color: #FFFFFF;
+}
+.btn-whatsapp:hover { background-color: #1EBE5D; }
+
+.btn-danger {
+  background-color: #DC2626;
+  color: #FFFFFF;
+}
+.btn-danger:hover { background-color: #B91C1C; }
+.btn-danger:disabled {
+  background-color: #E5E7EB;
+  color: #9CA3AF;
+  cursor: not-allowed;
+}
+
+/* Barra de Ações Operacionais */
+.actions-bar {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+  flex-wrap: wrap;
+}
+
+/* 8. Seção de Histórico de Pedidos */
+.history-section {
+  margin-top: 35px;
+}
+
+.history-title {
+  font-family: var(--font-family-condensed);
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  color: var(--color-primary);
+  border-bottom: 2px solid var(--color-primary);
+  padding-bottom: 5px;
+  margin-bottom: 15px;
+}
+
+.history-cards-container {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.history-card {
+  background: var(--color-card-bg);
+  border: 1px solid var(--color-border);
+  border-left: 5px solid var(--color-accent);
+  border-radius: var(--border-radius);
+  padding: 15px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.history-card-info h4 {
+  font-size: 0.9rem;
+  color: var(--color-primary);
+}
+
+.history-card-info p {
+  font-size: 0.75rem;
+  color: var(--color-muted);
+}
+
+/* Suporte e Telas Auxiliares */
+.help-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.help-item {
+  background: var(--color-bg);
+  padding: 15px;
+  border-radius: var(--border-radius);
+  border: 1px solid var(--color-border);
+}
+
+.help-item h4 {
+  font-size: 0.85rem;
+  color: var(--color-primary);
+  margin-bottom: 5px;
+}
+
+.help-item p {
+  font-size: 0.75rem;
+  color: var(--color-text);
+}
+
+.btn-whatsapp-direct {
+  display: inline-block;
+  background-color: #25D366;
+  color: white;
+  text-decoration: none;
+  padding: 12px 20px;
+  font-weight: bold;
+  border-radius: var(--border-radius);
+  font-size: 0.9rem;
+  margin-top: 10px;
+}
+
+.card-panel {
+  background: white;
+  border: 1px solid var(--color-border);
+  border-radius: var(--border-radius);
+  padding: 20px;
+  margin-top: 15px;
+}
+
+/* Utilitários de Exibição */
+.hidden { display: none !important; }
+.print-only { display: none; }
+
+/* Regras de Impressão (window.print) */
+@media print {
+  .no-print,
+  .main-header,
+  .actions-bar,
+  .history-section,
+  .add-row-control {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #000000;
+  }
+
+  .container,
+  .pdf-wrapper {
+    width: 100%;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    box-shadow: none;
+  }
+}

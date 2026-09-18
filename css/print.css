@@ -1,0 +1,129 @@
+/* ==========================================================================
+   CONFIGURAÇÃO DE IMPRESSÃO NATIVA (@MEDIA PRINT)
+   ========================================================================== */
+
+@media print {
+  /* 1. Ocultar interface, botões e histórico */
+  .no-print,
+  .actions-bar-top,
+  button,
+  .btn,
+  nav,
+  header.main-header,
+  .history-section,
+  #historico-list,
+  .col-action {
+    display: none !important;
+    visibility: hidden !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 10mm;
+  }
+
+  body, html {
+    background: #ffffff !important;
+    color: #000000 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 11pt !important;
+    font-family: Arial, Helvetica, sans-serif !important;
+  }
+
+  /* 2. Correção do Cabeçalho e Título do Documento */
+  .doc-header {
+    display: block !important;
+    margin-bottom: 15px !important;
+    border-bottom: 2px solid #000000 !important;
+    padding-bottom: 8px !important;
+  }
+
+  .doc-title-block {
+    text-align: left !important;
+    margin-bottom: 10px !important;
+  }
+
+  .doc-title {
+    font-size: 16pt !important;
+    font-weight: bold !important;
+    margin: 0 0 4px 0 !important;
+    color: #000000 !important;
+    text-transform: uppercase !important;
+    line-height: 1.2 !important;
+  }
+
+  .doc-subtitle {
+    font-size: 10pt !important;
+    margin: 0 !important;
+    color: #444444 !important;
+  }
+
+  .doc-meta-grid {
+    display: flex !important;
+    justify-content: space-between !important;
+    font-size: 9.5pt !important;
+    margin-top: 8px !important;
+  }
+
+  .meta-item {
+    display: inline-block !important;
+  }
+
+  .meta-label {
+    font-weight: bold !important;
+  }
+
+  /* 3. Ajuste de Tabelas e Conteúdo */
+  #pdf-content {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .req-table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin-bottom: 15px !important;
+    table-layout: fixed !important;
+  }
+
+  .req-table th,
+  .req-table td {
+    border: 1px solid #000000 !important;
+    padding: 5px 8px !important;
+    text-align: left !important;
+  }
+
+  .req-table th {
+    background-color: #f0f0f0 !important;
+    font-weight: bold !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .category-title {
+    font-size: 11pt !important;
+    font-weight: bold !important;
+    background-color: #000000 !important;
+    color: #ffffff !important;
+    padding: 4px 8px !important;
+    margin: 10px 0 5px 0 !important;
+    text-transform: uppercase !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  textarea.obs-textarea {
+    display: none !important;
+  }
+
+  .obs-print-view {
+    display: block !important;
+    border: 1px solid #000000 !important;
+    padding: 8px !important;
+    min-height: 40px !important;
+    font-size: 10pt !important;
+  }
+}
