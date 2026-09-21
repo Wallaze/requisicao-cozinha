@@ -15,8 +15,33 @@ document.addEventListener('DOMContentLoaded', () => {
   if (session) {
     if (loginModal) loginModal.classList.add('hidden');
     if (storeNameBadge) storeNameBadge.textContent = session.storeName;
+    renderLanguageToggle(session);
   } else {
     if (loginModal) loginModal.classList.remove('hidden');
+  }
+
+  // Botão de idioma no cabeçalho — troca entre PT/EN sem precisar sair da sessão.
+  // Observação: hoje só guarda a preferência (session.lang); a tradução dos
+  // textos da tela ainda não está implementada.
+  function renderLanguageToggle(sessaoAtual) {
+    const headerInfo = document.querySelector('.header-user-info');
+    if (!headerInfo || document.getElementById('btn-trocar-idioma')) return;
+
+    const botao = document.createElement('button');
+    botao.id = 'btn-trocar-idioma';
+    botao.type = 'button';
+    botao.className = 'btn-link';
+    botao.setAttribute('aria-label', 'Trocar idioma da aplicação');
+    botao.textContent = (sessaoAtual.lang || 'pt').toUpperCase();
+
+    botao.addEventListener('click', () => {
+      const novoIdioma = sessaoAtual.lang === 'en' ? 'pt' : 'en';
+      const sessaoAtualizada = { ...Storage.getSession(), lang: novoIdioma };
+      Storage.setSession(sessaoAtualizada);
+      window.location.reload();
+    });
+
+    headerInfo.insertBefore(botao, headerInfo.firstChild);
   }
 
   // Evento de Login
