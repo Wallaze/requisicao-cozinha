@@ -44,7 +44,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       badge.innerHTML = `
         <span>${cat}</span>
-        <button type="button" class="btn-delete-cat" data-cat="${cat}" style="background:none; border:none; color:#dc3545; cursor:pointer; font-weight:bold; font-size:1.1em; line-height:1; padding:0 2px;" title="Remover Categoria">✖</button>
+        <button type="button" class="btn-delete-cat" data-cat="${cat}" style="background:none; border:none; color:#dc3545; cursor:pointer; font-weight:bold; font-size:1.1em; line-height:1; padding:0 2px;" title="Remover Categoria" aria-label="Remover categoria ${cat}">✖</button>
       `;
 
       // Evento de eliminação da categoria
