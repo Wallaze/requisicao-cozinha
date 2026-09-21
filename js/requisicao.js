@@ -61,6 +61,25 @@ document.addEventListener('DOMContentLoaded', () => {
   let categories = Storage.getCategories(storeId);
   let items = Storage.getItems(storeId);
 
+  // 3.1 Criar categoria nova sem sair da tela (fica simples: um botão + prompt)
+  const btnNovaCategoria = document.getElementById('btn-nova-categoria-rapida');
+  if (btnNovaCategoria) {
+    btnNovaCategoria.addEventListener('click', () => {
+      const nome = prompt('Nome da nova categoria (ex: BEBIDAS):');
+      if (!nome || !nome.trim()) return;
+
+      const nomeFormatado = nome.trim().toUpperCase();
+      if (categories.includes(nomeFormatado)) {
+        alert('Essa categoria já existe.');
+        return;
+      }
+
+      categories.push(nomeFormatado);
+      Storage.saveCategories(storeId, categories);
+      renderForm();
+    });
+  }
+
   // 4. Renderizar Formulário e Tabelas
   function renderForm() {
     categoriesContainer.innerHTML = '';
@@ -129,11 +148,12 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!selectedObj) return;
 
         const tr = document.createElement('tr');
+        tr.dataset.itemId = selectedObj.id;
         tr.innerHTML = `
           <td class="col-item"><strong>${selectedObj.name}</strong></td>
-          <td class="col-stock"><input type="text" value="${selectedObj.stock || ''}" class="input-stock" placeholder="Ex: 2 kg"></td>
-          <td class="col-req"><input type="text" class="input-req input-req-highlight" placeholder="Ex: 5 kg"></td>
-          <td class="col-action no-print"><button type="button" class="btn-link btn-remove-row" style="color: red;">✖</button></td>
+          <td class="col-stock"><input type="number" min="0" step="any" inputmode="decimal" value="${selectedObj.stock || ''}" class="input-stock" aria-label="Quantidade atual de ${selectedObj.name}" placeholder="0"></td>
+          <td class="col-req"><input type="number" min="0" step="any" inputmode="decimal" class="input-req input-req-highlight" aria-label="Quantidade a requisitar de ${selectedObj.name}" placeholder="0"></td>
+          <td class="col-action no-print"><button type="button" class="btn-link btn-remove-row" aria-label="Remover ${selectedObj.name} da lista" style="color: red;">✖</button></td>
         `;
 
         tr.querySelector('.btn-remove-row').addEventListener('click', () => tr.remove());

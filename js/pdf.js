@@ -2,6 +2,16 @@
    IMPRESSÃO NATIVA (WINDOW.PRINT) E COMPARTILHAMENTO VIA WHATSAPP (PDF.JS)
    ========================================================================== */
 
+// Soma "atual" + "requisitado". Os campos agora são number, então é soma direta.
+function somarEstoqueComRequisicao(valorAtual, valorRequisitado) {
+  const atual = parseFloat(valorAtual);
+  const req = parseFloat(valorRequisitado);
+
+  if (!req) return valorAtual; // nada requisitado, não muda nada
+  const base = isNaN(atual) ? 0 : atual;
+  return String(base + req);
+}
+
 document.addEventListener('DOMContentLoaded', () => {
   const btnPrint = document.getElementById('btn-print');
   const btnShareWhatsapp = document.getElementById('btn-share-whatsapp');
@@ -40,6 +50,34 @@ document.addEventListener('DOMContentLoaded', () => {
     // Gravar histórico sem resetar o formulário
     const rows = document.querySelectorAll('.req-table tbody tr');
     let reqNum = '001';
+
+    // Atualiza o estoque de cada item (atual + requisitado), pra próxima lista
+    // já abrir mostrando o que deve ter depois da reposição chegar.
+    if (currentSession) {
+      const itensAtualizados = Storage.getItems(storeId);
+      let mudou = false;
+
+      rows.forEach((row) => {
+        const itemId = row.dataset.itemId;
+        if (!itemId) return;
+
+        const inputStock = row.querySelector('.input-stock');
+        const inputReq = row.querySelector('.input-req');
+        if (!inputStock || !inputReq) return;
+
+        const novoValor = somarEstoqueComRequisicao(inputStock.value, inputReq.value);
+        if (novoValor === inputStock.value) return; // nada requisitado ou não numérico
+
+        const item = itensAtualizados.find((i) => i.id === itemId);
+        if (item) {
+          item.stock = novoValor;
+          item.lastMovement = new Date().toISOString();
+          mudou = true;
+        }
+      });
+
+      if (mudou) Storage.saveItems(storeId, itensAtualizados);
+    }
 
     if (rows.length > 0 && currentSession) {
       reqNum = getNextRequisitionNumber(storeId);
