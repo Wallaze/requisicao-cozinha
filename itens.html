@@ -11,9 +11,9 @@
 <body>
 
   <!-- Modal de Autenticação por PIN (reaproveitado para garantir sessão) -->
-  <div id="login-modal" class="modal-overlay hidden">
+  <div id="login-modal" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="login-modal-titulo">
     <div class="modal-card">
-      <h2 class="brand-title">LET'S PASTRAMI</h2>
+      <h2 class="brand-title" id="login-modal-titulo">LET'S PASTRAMI</h2>
       <p class="modal-subtitle" data-i18n="login_title">Identificação de Acesso</p>
 
       <form id="login-form">
@@ -85,7 +85,7 @@
 
         <div class="form-group">
           <label for="new-item-stock" data-i18n="stock_initial_label">Quantidade Atual (Opcional):</label>
-          <input type="text" id="new-item-stock" placeholder="Ex: 5 kg, 2 CX, 10 un">
+          <input type="number" min="0" step="any" inputmode="decimal" id="new-item-stock" placeholder="0">
         </div>
 
         <div class="form-group form-actions-inline">
