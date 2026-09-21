@@ -9,7 +9,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const storeId = session.storeId;
   const storeName = session.storeName;
 
-  // Elementos do DOM
   const categoriesContainer = document.getElementById('categorias-container');
   const displayDatetime = document.getElementById('display-datetime');
   const displayResponsible = document.getElementById('display-responsible');
@@ -20,7 +19,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const obsInput = document.getElementById('observacoes-input');
   const obsPrint = document.getElementById('observacoes-print');
 
-  // 1. Data e Hora em Tempo Real
   const updateDateTime = () => {
     if (displayDatetime) {
       const now = new Date();
@@ -29,39 +27,26 @@ document.addEventListener('DOMContentLoaded', () => {
   };
   updateDateTime();
 
-  // 2. Sincronização do Responsável / Operador no Cabeçalho
   const syncOperatorName = () => {
     const savedOperator = localStorage.getItem(`operator_name_${storeId}`);
     const initialName = inputOperator && inputOperator.value.trim() ? inputOperator.value.trim() : (savedOperator || storeName);
-
-    if (inputOperator) {
-      inputOperator.value = initialName;
-    }
-
-    if (displayResponsible) {
-      displayResponsible.textContent = initialName;
-    }
+    if (inputOperator) inputOperator.value = initialName;
+    if (displayResponsible) displayResponsible.textContent = initialName;
   };
-
   syncOperatorName();
 
   if (inputOperator) {
     inputOperator.addEventListener('input', (e) => {
       const val = e.target.value.trim();
       const finalVal = val !== '' ? val : storeName;
-
-      if (displayResponsible) {
-        displayResponsible.textContent = finalVal;
-      }
+      if (displayResponsible) displayResponsible.textContent = finalVal;
       localStorage.setItem(`operator_name_${storeId}`, val);
     });
   }
 
-  // 3. Carregar Categorias e Catálogo
   let categories = Storage.getCategories(storeId);
   let items = Storage.getItems(storeId);
 
-  // 3.1 Criar categoria nova sem sair da tela (fica simples: um botão + prompt)
   const btnNovaCategoria = document.getElementById('btn-nova-categoria-rapida');
   if (btnNovaCategoria) {
     btnNovaCategoria.addEventListener('click', () => {
@@ -76,15 +61,13 @@ document.addEventListener('DOMContentLoaded', () => {
 
       categories.push(nomeFormatado);
       Storage.saveCategories(storeId, categories);
-      renderForm();
+      // Só acrescenta a seção nova — não mexe nas categorias que já tinham itens preenchidos.
+      categoriesContainer.appendChild(criarSecaoCategoria(nomeFormatado));
     });
   }
 
-  // 4. Renderizar Formulário e Tabelas
-  function renderForm() {
-    categoriesContainer.innerHTML = '';
-
-    categories.forEach(cat => {
+  // Montar UMA categoria (usado tanto no render inicial quanto ao criar categoria nova)
+  function criarSecaoCategoria(cat) {
       const section = document.createElement('section');
       section.className = 'section-block';
 
@@ -110,7 +93,6 @@ document.addEventListener('DOMContentLoaded', () => {
       section.appendChild(catTitle);
       section.appendChild(table);
 
-      // Controles de Adição de Itens por Categoria
       const addRowDiv = document.createElement('div');
       addRowDiv.className = 'add-row-control no-print';
       addRowDiv.style.margin = '8px 0 15px 0';
@@ -132,14 +114,12 @@ document.addEventListener('DOMContentLoaded', () => {
       `;
 
       section.appendChild(addRowDiv);
-      categoriesContainer.appendChild(section);
 
       const selectElem = addRowDiv.querySelector('select');
       const btnAdd = addRowDiv.querySelector('.btn-add-selected');
       const btnCreateCustom = addRowDiv.querySelector('.btn-create-custom');
       const tbody = table.querySelector('tbody');
 
-      // Adicionar item selecionado do catálogo na tabela
       btnAdd.addEventListener('click', () => {
         const selectedId = selectElem.value;
         if (!selectedId) return;
@@ -161,7 +141,6 @@ document.addEventListener('DOMContentLoaded', () => {
         selectElem.value = '';
       });
 
-      // Criar item novo sem recarregar/resetar a página
       btnCreateCustom.addEventListener('click', () => {
         const customName = prompt(`Digite o nome do novo item para a categoria "${cat}":`);
         if (!customName || !customName.trim()) return;
@@ -183,10 +162,18 @@ document.addEventListener('DOMContentLoaded', () => {
         selectElem.appendChild(newOption);
         selectElem.value = newItem.id;
       });
+
+      return section;
+  }
+
+  // Renderiza a tela inteira (usado só no carregamento inicial da página)
+  function renderForm() {
+    categoriesContainer.innerHTML = '';
+    categories.forEach(cat => {
+      categoriesContainer.appendChild(criarSecaoCategoria(cat));
     });
   }
 
-  // 5. Renderizar Histórico de Requisições
   function renderHistory() {
     const history = Storage.getHistory(storeId);
     if (!historicoList) return;
@@ -211,27 +198,22 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 6. Observações para a Visão de Impressão
   if (obsInput && obsPrint) {
     obsInput.addEventListener('input', () => {
       obsPrint.textContent = obsInput.value;
     });
   }
 
-  // 7. Botão "Gerar nova lista" (Reset)
   if (btnReset) {
     btnReset.addEventListener('click', () => {
       if (confirm('Deseja iniciar uma nova lista de requisição? Todos os campos atuais serão limpos.')) {
         renderForm();
         if (obsInput) obsInput.value = '';
         if (obsPrint) obsPrint.textContent = '';
-
         if (displayStatus) {
           displayStatus.textContent = 'Pendente';
           displayStatus.className = 'status-badge status-pending';
         }
-
-        // Oculta o botão novamente para a próxima requisição
         btnReset.classList.add('hidden');
       }
     });
