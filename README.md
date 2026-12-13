@@ -1,5 +1,7 @@
 # Sistema de Requisição de Cozinha — Let's Pastrami
 
+PWA de requisição de insumos para rede de lojas, trocando lista solta no WhatsApp por ficha padronizada e fácil de conferir.
+
 O **Sistema de Requisição de Cozinha** é uma aplicação web progressiva (*PWA-ready*) desenvolvida para padronizar e otimizar a comunicação interna entre as lojas da rede **Let's Pastrami** (Portugal) e a sua Cozinha Central.
 
 A plataforma substitui o envio informal de listas de faltas em texto livre no WhatsApp por fichas operacionais padronizadas, alinhadas à identidade visual da marca e preparadas para impressão nativa ou geração estática de PDF.
